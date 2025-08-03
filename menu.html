@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TATO SNACK - Menu</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', 'Segoe UI', Arial, sans-serif;
+            background: #f4f7fb;
+            margin: 0;
+            padding: 0;
+            color: #222;
+        }
+        
+        .restaurant-info {
+            background: linear-gradient(135deg, #2563eb 0%, #1e40af 100%);
+            color: white;
+            padding: 2rem;
+            text-align: center;
+        }
+        
+        .restaurant-info h1 {
+            margin: 0 0 0.5rem 0;
+            font-size: 2.5em;
+        }
+        
+        .restaurant-info p {
+            margin: 0;
+            opacity: 0.9;
+            font-size: 1.1em;
+        }
+        
+        .menu-container {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 2rem 1rem;
+        }
+        
+        .customer-menu {
+            background: white;
+            border-radius: 12px;
+            padding: 2rem;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+        }
+        
+        .menu-category-header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 1rem;
+            margin: 1.5rem 0 1rem 0;
+            border-radius: 8px;
+            font-weight: bold;
+            font-size: 1.2em;
+            text-align: center;
+        }
+        
+        .menu-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem;
+            margin: 0.5rem 0;
+            background: #f8f9fa;
+            border-radius: 8px;
+            border-left: 4px solid #2563eb;
+        }
+        
+        .menu-item-name {
+            font-weight: 600;
+            color: #333;
+            font-size: 1.1em;
+        }
+        
+        .menu-item-price {
+            font-weight: bold;
+            color: #2563eb;
+            font-size: 1.1em;
+        }
+        
+        .contact-info {
+            background: #f8f9fa;
+            padding: 1rem;
+            border-radius: 8px;
+            margin-top: 2rem;
+            text-align: center;
+        }
+        
+        .contact-info p {
+            margin: 0.5rem 0;
+        }
+        
+        @media (max-width: 600px) {
+            .restaurant-info h1 {
+                font-size: 2em;
+            }
+            
+            .menu-container {
+                padding: 1rem;
+            }
+            
+            .customer-menu {
+                padding: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="restaurant-info">
+        <h1>🍕 TATO SNACK</h1>
+        <p>Delicious Food • Fresh Ingredients • Great Service</p>
+    </div>
+    
+    <div class="menu-container">
+        <div class="customer-menu">
+            <!-- Menu content will be loaded here -->
+            <div id="menu-content">
+                <p style="text-align: center; color: #666;">Loading menu...</p>
+            </div>
+        </div>
+        
+        <div class="contact-info">
+            <p><strong>📍 Visit us:</strong> Your Restaurant Address</p>
+            <p><strong>📞 Call us:</strong> +961 XX XXX XXX</p>
+            <p><strong>🕒 Hours:</strong> Open Daily 10:00 AM - 10:00 PM</p>
+        </div>
+    </div>
+
+    <script>
+        // Menu data - you can update this manually or load from localStorage
+        const MENU_DATA = [
+            { category: 'Sandwich', name: 'Lahme Kbir', price: 500000 },
+            { category: 'Sandwich', name: 'Tawouk Zghir', price: 300000 },
+            { category: 'Sandwich', name: 'Kafta Zghir', price: 250000 },
+            { category: 'Sandwich', name: 'Batata Zghir', price: 150000 },
+            { category: 'Drink', name: 'Tanak', price: 60000 },
+            { category: 'Drink', name: 'Zez', price: 50000 },
+            { category: 'Drink', name: 'May', price: 50000 },
+            { category: 'Nargile', name: 'Nargile', price: 300000 },
+            { category: 'Nargile', name: 'Recharge', price: 100000 },
+            { category: 'Plates', name: 'Chicken Plate', price: 700000 },
+            { category: 'Plates', name: 'Meat Plate', price: 800000 }
+        ];
+
+        const CATEGORY_ORDER = ['Sandwich', 'Drink', 'Nargile', 'Plates'];
+        const CATEGORY_COLORS = {
+            'Sandwich': '#ff6b6b',
+            'Drink': '#4ecdc4',
+            'Nargile': '#45b7d1',
+            'Plates': '#96ceb4'
+        };
+
+        function formatLBP(amount) {
+            return amount.toLocaleString('en-LB') + ' LBP';
+        }
+
+        function generateMenuHTML() {
+            let html = '';
+            
+            CATEGORY_ORDER.forEach(category => {
+                const items = MENU_DATA.filter(item => item.category === category);
+                if (items.length > 0) {
+                    const categoryColor = CATEGORY_COLORS[category] || '#667eea';
+                    html += `
+                        <div class="menu-category-header" style="background: ${categoryColor}">
+                            ${category}
+                        </div>
+                    `;
+                    
+                    items.forEach(item => {
+                        html += `
+                            <div class="menu-item">
+                                <div class="menu-item-name">${item.name}</div>
+                                <div class="menu-item-price">${formatLBP(item.price)}</div>
+                            </div>
+                        `;
+                    });
+                }
+            });
+            
+            return html;
+        }
+
+        // Load menu when page loads
+        document.addEventListener('DOMContentLoaded', function() {
+            const menuContent = document.getElementById('menu-content');
+            menuContent.innerHTML = generateMenuHTML();
+        });
+    </script>
+</body>
+</html> 
